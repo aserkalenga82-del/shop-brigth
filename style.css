@@ -159,7 +159,7 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: linear-gradient(180deg, transparent 25%, rgba(0, 0, 0, 0.88) 100%);
+    background: linear-gradient(180deg, transparent 25%,     rgba(0, 0, 0, 0.5) 100%);
     content: "";
 }
 
@@ -324,10 +324,11 @@ footer{
 .page-accueil .rassurance h2{
     margin-bottom: 10px;
     font-size: 22px;
+    color: rgb(0, 0, 0);
 }
 
 .page-accueil .rassurance p{
-    color: rgb(63, 63, 1);
+    color: rgb(20, 20, 20);
     line-height: 1.7;
 }
 
@@ -1461,7 +1462,7 @@ body{ background-color: var(--ivoire); color: var(--texte); }
 
 .produit{ border: 1px solid var(--or); }
 .produit::before{
-    background: linear-gradient(180deg, transparent 30%, rgba(30, 30, 2, 0.85) 100%);
+    background: linear-gradient(180deg, transparent 30%,     rgba(30, 30, 2, 0.5) 100%);
 }
 .produit h3{ color: var(--or-clair); }
 .produit p{ color: var(--creme); }
@@ -1865,7 +1866,7 @@ html, body{ background-color: var(--ivoire); color: var(--texte); }
 }
 
 .produit{ box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55); }
-.produit::before{ background: linear-gradient(180deg, transparent 25%, rgba(8, 8, 3, 0.92) 100%); }
+.produit::before{ background: linear-gradient(180deg, transparent 25%, rgba(8, 8, 3, 0.6) 100%); }
 .page-accueil .produit:hover{ box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(201, 169, 97, 0.25); }
 .page-accueil .image img{ box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); }
 
@@ -1874,7 +1875,7 @@ footer{
     color: var(--doux);
 }
 
-.page-contact main form{ background: var(--carte); border-color: var(--sable); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); }
+.page-contact main form{ background: var(--carte); border-color: var(--sable); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); }
 .page-contact main form input{
     background: rgb(12, 12, 7);
     border-color: var(--sable);
@@ -1915,14 +1916,14 @@ footer{
 .page-compte .chat input{ background: rgb(10, 10, 6); border-color: var(--sable); color: var(--texte); }
 
 @media (max-width: 600px){
-    body::before{ background-color: rgb(10, 10, 6); border-bottom-color: var(--sable); }
+    body::before{ background-color: rgb(80, 80, 40); border-bottom-color: var(--sable); }
     .page-accueil .rassurance{ background: var(--ivoire); }
     .page-accueil .rassurance > div,
-    .page-accueil .services > div{ background: transparent; box-shadow: none; border-bottom-color: var(--sable); }
+    .page-accueil .services > div{ background: rgba(246, 245, 238, 0.9); box-shadow: none; border-bottom-color: var(--sable); }
 }
 
 .page-accueil .produit p,
-.page-accueil .produit h3{ color: var(--or-clair); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
+.page-accueil .produit h3{ color: var(--or-clair); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 .page-accueil .produit p{ color: rgb(244, 238, 214); }
 
 /* Suppression des bordures dorées de la navigation et du pied de page */
