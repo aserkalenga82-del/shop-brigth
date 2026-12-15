@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin UR-BRIGHT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #c9a961 0%, #a68a3f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        /* Login Section */
+        .login-section {
+            display: none;
+        }
+        
+        .login-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #c9a961 0%, #a68a3f 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button.logout {
+            background: #dc3545;
+            float: right;
+        }
+        
+        /* Admin Dashboard */
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .admin-header h2 {
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            color: #c9a961;
+            border-bottom-color: #c9a961;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success.show {
+            display: block;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .error.show {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Admin UR-BRIGHT</h1>
+            <p>Gérez votre boutique</p>
+        </div>
+        
+        <div class="content">
+            <!-- LOGIN SECTION -->
+            <div class="login-section active" id="loginSection">
+                <h2 style="color: #333; margin-bottom: 30px;">Connexion Admin</h2>
+                
+                <div class="error" id="loginError"></div>
+                
+                <div class="form-group">
+                    <label for="adminEmail">Email Admin</label>
+                    <input type="email" id="adminEmail" placeholder="admin@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Mot de passe</label>
+                    <input type="password" id="adminPassword" placeholder="Votre mot de passe">
+                </div>
+                
+                <button onclick="loginAdmin()">Se Connecter</button>
+            </div>
+            
+            <!-- ADMIN DASHBOARD -->
+            <div class="admin-section" id="adminSection">
+                <div class="admin-header">
+                    <h2>Dashboard Admin</h2>
+                    <button class="logout" onclick="logoutAdmin()">Déconnexion</button>
+                </div>
+                
+                <div class="success" id="successMsg"></div>
+                <div class="error" id="errorMsg"></div>
+                
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="switchTab('products')">➕ Ajouter Produit</button>
+                    <button class="tab-btn" onclick="switchTab('email')">✉️ Envoyer Email</button>
+                </div>
+                
+                <!-- AJOUTER PRODUIT -->
+                <div class="tab-content active" id="productsTab">
+                    <h3>Ajouter un Nouveau Produit</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productNom">Nom du produit</label>
+                            <input type="text" id="productNom" placeholder="Ex: Crème hydratante">
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrix">Prix</label>
+                            <input type="number" id="productPrix" placeholder="Ex: 25000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" placeholder="Description du produit..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productImage">Nom de l'image</label>
+                        <input type="text" id="productImage" placeholder="Ex: produit.jpg">
+                    </div>
+                    
+                    <button onclick="addProduct()">Ajouter le Produit</button>
+                </div>
+                
+                <!-- ENVOYER EMAIL -->
+                <div class="tab-content" id="emailTab">
+                    <h3>Envoyer une Nouveauté</h3>
+                    <p style="color: #666; margin-bottom: 20px;">📧 Email envoyé seulement aux utilisateurs connectés</p>
+                    
+                    <div class="form-group">
+                        <label for="emailSujet">Sujet</label>
+                        <input type="text" id="emailSujet" placeholder="Ex: Nouvelle collection disponible!">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emailMessage">Message</label>
+                        <textarea id="emailMessage" placeholder="Votre message ici..."></textarea>
+                    </div>
+                    
+                    <button onclick="sendEmail()">Envoyer l'Email</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let adminEmail = null;
+        
+        // LOGIN
+        async function loginAdmin() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if(!email || !password) {
+                showError('loginError', 'Veuillez remplir tous les champs');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/admin/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({gmail: email, mot_de_passe: password})
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    adminEmail = email;
+                    document.getElementById('loginSection').classList.remove('active');
+                    document.getElementById('adminSection').classList.add('active');
+                } else {
+                    showError('loginError', data.message);
+                }
+            } catch(err) {
+                showError('loginError', 'Erreur connexion serveur');
+            }
+        }
+        
+        // LOGOUT
+        async function logoutAdmin() {
+            if(!adminEmail) return;
+            
+            await fetch('/logout', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({gmail: adminEmail})
+            });
+            
+            adminEmail = null;
+            document.getElementById('adminSection').classList.remove('active');
+            document.getElementById('loginSection').classList.add('active');
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        // AJOUTER PRODUIT
+        async function addProduct() {
+            if(!adminEmail) {
+                showError('errorMsg', 'Non authentifié');
+                return;
+            }
+            
+            const nom = document.getElementById('productNom').value;
+            const prix = document.getElementById('productPrix').value;
+            const description = document.getElementById('productDescription').value;
+            const image = document.getElementById('productImage').value;
+            
+            if(!nom || !prix || !description || !image) {
+                showError('errorMsg', 'Remplissez tous les champs');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/admin/add-product', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        adminEmail: adminEmail,
+                        nom: nom,
+                        prix: parseInt(prix),
+                        description: description,
+                        image: image
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    showSuccess('successMsg', 'Produit ajouté avec succès! ✅');
+                    document.getElementById('productNom').value = '';
+                    document.getElementById('productPrix').value = '';
+                    document.getElementById('productDescription').value = '';
+                    document.getElementById('productImage').value = '';
+                } else {
+                    showError('errorMsg', data.message);
+                }
+            } catch(err) {
+                showError('errorMsg', 'Erreur serveur');
+            }
+        }
+        
+        // ENVOYER EMAIL
+        async function sendEmail() {
+            if(!adminEmail) {
+                showError('errorMsg', 'Non authentifié');
+                return;
+            }
+            
+            const sujet = document.getElementById('emailSujet').value;
+            const message = document.getElementById('emailMessage').value;
+            
+            if(!sujet || !message) {
+                showError('errorMsg', 'Remplissez tous les champs');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/admin/send-news', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        adminEmail: adminEmail,
+                        sujet: sujet,
+                        message: message
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    showSuccess('successMsg', data.message + ' 📧');
+                    document.getElementById('emailSujet').value = '';
+                    document.getElementById('emailMessage').value = '';
+                } else {
+                    showError('errorMsg', data.message);
+                }
+            } catch(err) {
+                showError('errorMsg', 'Erreur serveur');
+            }
+        }
+        
+        // SWITCH TABS
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tab + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // SHOW MESSAGES
+        function showSuccess(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 4000);
+        }
+        
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 4000);
+        }
+    </script>
+</body>
+</html>
